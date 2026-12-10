@@ -1,0 +1,9 @@
+{
+  "name": "Streak — Show up daily",
+  "short_name": "Streak",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#101411",
+  "description": "A simple daily habit streak tracker."
+}
