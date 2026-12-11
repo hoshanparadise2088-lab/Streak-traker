@@ -27,7 +27,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBCUP4DGGjmeFbmWzKe6ia-RTPoOE-4jFk",authDomain:"streak-traker.firebaseapp.com",projectId:"streak-traker",storageBucket:"streak-traker.firebasestorage.app",messagingSenderId:"521232031797",appId:"1:521232031797:web:a6dcda07c9be0f3ca5d17c"};
+const firebaseConfig={apiKey:"AIzaSyBCUP4DGGjmeFbmWzKe6ia-RTPOoE-4jFk",authDomain:"streak-traker.firebaseapp.com",projectId:"streak-traker",storageBucket:"streak-traker.firebasestorage.app",messagingSenderId:"521232031797",appId:"1:521232031797:web:a6dcda07c9be0f3ca5d17c"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
 const KEY="streak.app.v1",BACKUP="streak.app.v1.before-cloud";
 const $=id=>document.getElementById(id),todayKey=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
