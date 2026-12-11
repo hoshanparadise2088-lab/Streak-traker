@@ -1,117 +1,64 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101411">
-<title>Streak — Show up daily</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101411"><title>Streak — Show up daily</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#101411;--panel:#1a211d;--panel2:#222b25;--line:#303b33;--text:#f1f5f1;--muted:#9aa89d;--green:#b7f36b;--green2:#83c943;--red:#ff8e82;--gold:#f4c96b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25382b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:24px 18px 44px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.brand{font-size:22px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--green)}.today{color:var(--muted);font-size:12px;text-align:right}.hero{margin-bottom:22px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-1.8px;margin:8px 0}.hero p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat,.card{background:linear-gradient(145deg,#202922,#171e19);border:1px solid var(--line);border-radius:18px}.stat{padding:14px 12px}.stat strong{display:block;font-size:26px;letter-spacing:-1px}.stat small{color:var(--muted);font-size:11px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card{padding:17px;margin-bottom:14px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{font-size:15px;margin:0}.muted{color:var(--muted)}.habit-list{display:grid;gap:9px}.habit{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid transparent;background:#202922;border-radius:13px;text-align:left;color:var(--text);width:100%}.habit.active{border-color:#789f50;background:#263429}.emoji{font-size:22px;width:30px;text-align:center}.habit-info{flex:1;min-width:0}.habit-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.habit-info small{color:var(--muted);font-size:11px}.check{width:28px;height:28px;border:1px solid #526255;border-radius:50%;display:grid;place-items:center;color:#101411;font-weight:900}.check.done{background:var(--green);border-color:var(--green)}.primary{border:0;border-radius:12px;background:var(--green);color:#15200f;padding:11px 15px;font-weight:800}.secondary{border:1px solid var(--line);border-radius:11px;background:#222b25;color:var(--text);padding:9px 12px}.tiny{font-size:11px;padding:7px 10px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.month-label{font-weight:750}.month-nav{display:flex;gap:6px}.month-nav button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#222b25;color:var(--text)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px;padding:3px 0}.day{aspect-ratio:1;border-radius:8px;background:#252e28;display:grid;place-items:center;font-size:11px;color:#dce5dd;position:relative}.day.empty{background:transparent}.day.done{background:#466c30;color:#f5ffe9;font-weight:800}.day.today{outline:1px solid var(--green);outline-offset:1px}.day.future{opacity:.28}.legend{display:flex;gap:12px;color:var(--muted);font-size:10px;margin-top:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px;background:#466c30}.dot.none{background:#252e28}.progress-row{display:flex;justify-content:space-between;font-size:12px;margin:12px 0 7px}.bar{height:8px;background:#2b352e;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:var(--green);border-radius:99px}.empty{text-align:center;color:var(--muted);padding:18px 8px;font-size:13px}.add-row{display:flex;gap:8px;margin-top:12px}.add-row input{min-width:0;flex:1;background:#111813;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none}.add-row input:focus{border-color:var(--green2)}.detail{display:flex;align-items:center;gap:12px}.detail .emoji{font-size:30px}.detail h3{margin:0;font-size:17px}.detail p{margin:2px 0 0;color:var(--muted);font-size:11px}.streak-big{font-size:38px;font-weight:850;letter-spacing:-1.5px;color:var(--green)}.streak-sub{font-size:11px;color:var(--muted)}.footer{text-align:center;color:#718075;font-size:10px;margin-top:10px}.notice{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#e7f7dc;color:#172112;padding:10px 16px;border-radius:99px;font-weight:750;font-size:12px;box-shadow:0 8px 30px #0008;opacity:0;pointer-events:none;transition:.2s}.notice.show{opacity:1}.remove{color:var(--muted);border:0;background:none;font-size:11px;padding:5px}.smallcaps{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;font-weight:800}
-@media(max-width:600px){.layout{grid-template-columns:1fr}.app{padding:20px 14px 34px}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:23px}}
+:root{--bg:#101411;--panel:#1a211d;--line:#303b33;--text:#f1f5f1;--muted:#9aa89d;--green:#b7f36b;--red:#ff8e82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25382b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:22px 16px 40px}.top,.head,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.brand{font-size:23px;font-weight:850}.brand span{color:var(--green)}.muted,small{color:var(--muted)}.hero{margin:24px 0}.eyebrow,.label{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800;text-transform:uppercase}.hero h1{font-size:42px;line-height:1.05;margin:8px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat,.card{background:linear-gradient(145deg,#202922,#171e19);border:1px solid var(--line);border-radius:17px}.stat{padding:13px}.stat strong{display:block;font-size:25px}.stat small{font-size:10px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.card{padding:16px;margin-bottom:13px}.head{margin-bottom:12px}.head h2{font-size:15px;margin:0}.primary,.secondary{border-radius:11px;padding:10px 13px;font-weight:750}.primary{border:0;background:var(--green);color:#15200f}.secondary{border:1px solid var(--line);background:#222b25;color:var(--text)}.tiny{font-size:11px;padding:7px 10px}.add{display:flex;gap:8px;margin-top:12px}.field{min-width:0;flex:1;background:#111813;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:white}.habits{display:grid;gap:8px}.habit{display:flex;align-items:center;gap:10px;width:100%;padding:11px;border:1px solid transparent;background:#202922;border-radius:13px;color:var(--text);text-align:left}.habit.active{border-color:#789f50;background:#263429}.emoji{font-size:22px}.info{flex:1;min-width:0}.info b{display:block;font-size:13px}.info small{font-size:11px}.check{width:28px;height:28px;border:1px solid #526255;border-radius:50%;display:grid;place-items:center}.check.done{background:var(--green);color:#101411}.detail{display:flex;align-items:center;gap:12px}.big{font-size:38px;font-weight:850;color:var(--green)}.sub{font-size:10px;color:var(--muted)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px}.day{aspect-ratio:1;border-radius:8px;background:#252e28;display:grid;place-items:center;font-size:11px}.day.done{background:#466c30}.day.today{outline:1px solid var(--green)}.day.empty{background:transparent}.nav{display:flex;gap:5px}.nav button{background:#222b25;border:1px solid var(--line);color:white;border-radius:8px;padding:4px 10px}.bar{height:8px;background:#2b352e;border-radius:20px;overflow:hidden}.bar span{height:100%;display:block;background:var(--green)}.status{font-size:11px;margin-top:9px;color:var(--muted)}.ok{color:var(--green)}.err{color:var(--red)}.footer{text-align:center;color:#718075;font-size:10px;margin-top:12px}.notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7f7dc;color:#172112;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:750;opacity:0;transition:.2s}.notice.show{opacity:1}
+@media(max-width:600px){.layout{grid-template-columns:1fr}.hero h1{font-size:36px}}
 </style>
 </head>
-<body>
-<div class="app">
-  <header class="top"><div class="brand">🔥 <span>streak</span></div><div class="today" id="dateLabel"></div></header>
-  <section class="hero"><div class="eyebrow">Consistency compounds</div><h1>Show up.<br>Every day.</h1><p>Small actions. Unbroken momentum.</p></section>
-  <section class="stats">
-    <div class="stat"><strong id="totalHabits">0</strong><small>ACTIVE HABITS</small></div>
-    <div class="stat"><strong id="doneToday">0/0</strong><small>DONE TODAY</small></div>
-    <div class="stat"><strong id="bestOverall">0</strong><small>BEST STREAK 🔥</small></div>
-  </section>
-  <main class="layout">
-    <div>
-      <section class="card">
-        <div class="section-head"><h2>Your habits</h2><span class="smallcaps" id="todayShort"></span></div>
-        <div class="habit-list" id="habitList"></div>
-        <div class="add-row"><input id="newHabit" maxlength="35" placeholder="Add a habit (e.g. Read 20 min)"><button class="primary" id="addBtn">Add</button></div>
-      </section>
-      <section class="card" id="detailCard">
-        <div class="section-head"><h2>Habit overview</h2><button class="remove" id="deleteBtn">Remove habit</button></div>
-        <div id="detailContent"></div>
-      </section>
-    </div>
-    <div>
-      <section class="card">
-        <div class="calendar-head"><div class="month-label" id="monthLabel"></div><div class="month-nav"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
-        <div class="cal" id="calendar"></div>
-        <div class="legend"><span><i class="dot"></i>Completed</span><span><i class="dot none"></i>Not completed</span></div>
-      </section>
-      <section class="card">
-        <div class="section-head"><h2>This month</h2><span class="smallcaps">Progress</span></div>
-        <div class="progress-row"><span>Days completed</span><b id="monthCount">0</b></div><div class="bar"><span id="monthBar" style="width:0%"></span></div>
-        <div class="progress-row"><span>Completion rate</span><b id="monthRate">0%</b></div>
-        <p class="muted" style="font-size:11px;margin:12px 0 0">Your calendar and stats update when you check in.</p>
-      </section>
-    </div>
-  </main>
-  <div class="footer">Your data stays on this device · Local time</div>
-</div>
-<div class="notice" id="notice"></div>
-<script>
-const STORE='streak.app.v1';
-const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const dateFromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const keyFromDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const shift=(k,n)=>{const d=dateFromKey(k);d.setDate(d.getDate()+n);return keyFromDate(d)};
-const defaultData=()=>({habits:[
-{id:crypto.randomUUID(),name:'Meditation',emoji:'🧘',days:[]},
-{id:crypto.randomUUID(),name:'Read 20 minutes',emoji:'📚',days:[]},
-{id:crypto.randomUUID(),name:'Exercise',emoji:'💪',days:[]}
-]});
-let data;try{data=JSON.parse(localStorage.getItem(STORE))||defaultData()}catch{data=defaultData()}
-if(!data.habits?.length)data=defaultData();
-let selected=data.habits[0]?.id||null, month=new Date();
-const $=id=>document.getElementById(id);
-const save=()=>localStorage.setItem(STORE,JSON.stringify(data));
-const fmtDate=d=>d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-function streak(h){
- const days=new Set(h.days), today=todayKey();
- let anchor=days.has(today)?today:shift(today,-1), count=0;
- while(days.has(anchor)){count++;anchor=shift(anchor,-1)}
- let best=0,run=0,sorted=[...days].sort();
- for(let i=0;i<sorted.length;i++){run=(i&&shift(sorted[i-1],1)===sorted[i])?run+1:1;best=Math.max(best,run)}
- return {current:count,best};
-}
-function toast(msg){$('notice').textContent=msg;$('notice').classList.add('show');setTimeout(()=>$('notice').classList.remove('show'),1700)}
-function render(){
- const today=todayKey(), h=data.habits.find(x=>x.id===selected)||data.habits[0];selected=h?.id||null;
- $('dateLabel').textContent=fmtDate(new Date());$('todayShort').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
- $('totalHabits').textContent=data.habits.length;
- const done=data.habits.filter(x=>x.days.includes(today)).length;
- $('doneToday').textContent=`${done}/${data.habits.length}`;
- $('bestOverall').textContent=data.habits.reduce((m,x)=>Math.max(m,streak(x).best),0);
- $('habitList').innerHTML=data.habits.map(x=>{const yes=x.days.includes(today),s=streak(x);return `<button class="habit ${x.id===selected?'active':''}" data-id="${x.id}"><span class="emoji">${x.emoji}</span><span class="habit-info"><b>${escapeHtml(x.name)}</b><small>${s.current} day streak · best ${s.best}</small></span><span class="check ${yes?'done':''}">${yes?'✓':''}</span></button>`}).join('')||'<div class="empty">Add your first habit above to begin.</div>';
- document.querySelectorAll('.habit').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.id;render()}));
- if(!h){$('detailContent').innerHTML='<div class="empty">Your habit details will appear here.</div>';$('deleteBtn').disabled=true}
- else{
-  $('deleteBtn').disabled=false;const s=streak(h),yes=h.days.includes(today);
-  $('detailContent').innerHTML=`<div class="detail"><span class="emoji">${h.emoji}</span><div><h3>${escapeHtml(h.name)}</h3><p>${yes?'Completed today — nice work.':'One check-in today keeps your momentum going.'}</p></div></div><div style="display:flex;align-items:end;justify-content:space-between;margin:18px 0 12px"><div><div class="streak-big">${s.current} 🔥</div><div class="streak-sub">CURRENT STREAK · DAYS</div></div><div style="text-align:right"><div style="font-size:25px;font-weight:800">${s.best}</div><div class="streak-sub">LONGEST STREAK</div></div></div><button class="primary" style="width:100%" id="checkBtn" ${yes?'disabled':''}>${yes?'✓ Completed today':'Mark today complete'}</button>`;
-  $('checkBtn').addEventListener('click',()=>{if(!h.days.includes(today)){h.days.push(today);save();render();toast('Check-in saved. Keep it going! 🔥')}});
- }
- renderCalendar(h);
- const start=new Date(new Date().getFullYear(),new Date().getMonth(),1),end=new Date(new Date().getFullYear(),new Date().getMonth()+1,0),count=h?h.days.filter(k=>k.startsWith(`${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,'0')}-`)).length:0;
- const elapsed=new Date().getDate(),rate=elapsed?Math.round(count/elapsed*100):0;
- $('monthCount').textContent=`${count} / ${elapsed}`;$('monthRate').textContent=`${rate}%`;$('monthBar').style.width=Math.min(100,rate)+'%';
-}
-function renderCalendar(h){
- const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
- $('monthLabel').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});
- let html=['S','M','T','W','T','F','S'].map(x=>`<div class="dow">${x}</div>`).join('');
- for(let i=0;i<first.getDay();i++)html+='<div class="day empty"></div>';
- for(let d=1;d<=last.getDate();d++){const date=new Date(y,m,d),k=keyFromDate(date),classes=['day'];if(h?.days.includes(k))classes.push('done');if(k===todayKey())classes.push('today');if(k>todayKey())classes.push('future');html+=`<div class="${classes.join(' ')}" title="${k}">${d}</div>`}
- $('calendar').innerHTML=html;
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('addBtn').addEventListener('click',()=>{const name=$('newHabit').value.trim();if(!name)return toast('Enter a habit name first.');if(data.habits.some(h=>h.name.toLowerCase()===name.toLowerCase()))return toast('That habit already exists.');const emojis=['🌱','🎯','🧠','🚶','✍️','💧'];const h={id:crypto.randomUUID(),name,emoji:emojis[data.habits.length%emojis.length],days:[]};data.habits.push(h);selected=h.id;$('newHabit').value='';save();render();toast('Habit added.')});
-$('newHabit').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
-$('deleteBtn').addEventListener('click',()=>{const h=data.habits.find(x=>x.id===selected);if(!h)return;if(!confirm(`Remove "${h.name}" and its check-in history?`))return;data.habits=data.habits.filter(x=>x.id!==selected);selected=data.habits[0]?.id||null;save();render();toast('Habit removed.')});
-$('prevMonth').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);const h=data.habits.find(x=>x.id===selected);renderCalendar(h)});
-$('nextMonth').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);const h=data.habits.find(x=>x.id===selected);renderCalendar(h)});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
-</script>
-</body></html>
+<body><div class="app">
+<header class="top"><div class="brand">🔥 <span>streak</span></div><div class="tools"><small id="account">Not signed in · This device</small><button class="secondary tiny" id="login">Sign in with Google</button><button class="secondary tiny" id="logout" hidden>Sign out</button></div></header>
+<section class="hero"><div class="eyebrow">Consistency compounds</div><h1>Show up.<br>Every day.</h1><p class="muted">Small actions. Unbroken momentum.</p><div id="status" class="status">Local mode · Sign in to enable private cloud sync.</div></section>
+<section class="stats"><div class="stat"><strong id="total">0</strong><small>ACTIVE HABITS</small></div><div class="stat"><strong id="doneToday">0/0</strong><small>DONE TODAY</small></div><div class="stat"><strong id="best">0</strong><small>BEST STREAK 🔥</small></div></section>
+<main class="layout"><div>
+<section class="card"><div class="head"><h2>Your habits</h2><small id="today"></small></div><div class="habits" id="habits"></div><div class="add"><input class="field" id="newHabit" maxlength="40" placeholder="Add a habit (e.g. Read 20 min)"><button class="primary" id="add">Add</button></div></section>
+<section class="card"><div class="head"><h2>Habit overview</h2><button class="secondary tiny" id="remove">Remove</button></div><div id="detail" class="muted">Add a habit to begin.</div></section>
+</div><div>
+<section class="card"><div class="head"><b id="month"></b><div class="nav"><button id="prev">‹</button><button id="next">›</button></div></div><div class="cal" id="calendar"></div></section>
+<section class="card"><div class="head"><h2>This month</h2><small id="rate">0%</small></div><div class="bar"><span id="bar" style="width:0%"></span></div><p class="muted" id="monthCount" style="font-size:11px"></p></section>
+<section class="card"><div class="head"><h2>Backup & restore</h2><small>JSON file</small></div><p class="muted" style="font-size:12px">Keep a copy of your habits. Cloud sync is an additional copy, not a substitute for backups.</p><div class="tools"><button class="secondary tiny" id="export">Export backup</button><button class="secondary tiny" id="import">Import backup</button><input id="file" type="file" accept="application/json" hidden></div></section>
+</div></main><div class="footer">Streak v2 · Private cloud sync when signed in</div></div><div id="notice" class="notice"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBCUP4DGGjmeFbmWzKe6ia-RTPoOE-4jFk",authDomain:"streak-traker.firebaseapp.com",projectId:"streak-traker",storageBucket:"streak-traker.firebasestorage.app",messagingSenderId:"521232031797",appId:"1:521232031797:web:a6dcda07c9be0f3ca5d17c"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+const KEY="streak.app.v1",BACKUP="streak.app.v1.before-cloud";
+const $=id=>document.getElementById(id),todayKey=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const dateOf=k=>{let [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)},keyOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,shift=(k,n)=>{let d=dateOf(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const fresh=()=>({habits:[{id:crypto.randomUUID(),name:"Meditation",emoji:"🧘",days:[]},{id:crypto.randomUUID(),name:"Read 20 minutes",emoji:"📚",days:[]},{id:crypto.randomUUID(),name:"Exercise",emoji:"💪",days:[]}]});
+const valid=x=>x&&Array.isArray(x.habits)&&x.habits.every(h=>h&&typeof h.id==="string"&&typeof h.name==="string"&&Array.isArray(h.days));
+let data;try{let x=JSON.parse(localStorage.getItem(KEY));data=valid(x)?x:fresh()}catch{data=fresh()}
+let selected=data.habits[0]?.id||null,month=new Date(),user=null,cloudReady=false,timer;
+function status(t,c=""){ $("status").textContent=t;$("status").className="status "+c}
+function toast(t){$("notice").textContent=t;$("notice").classList.add("show");setTimeout(()=>$("notice").classList.remove("show"),2000)}
+function streak(h){let s=new Set(h.days),a=s.has(todayKey())?todayKey():shift(todayKey(),-1),n=0;while(s.has(a)){n++;a=shift(a,-1)}let best=0,run=0,arr=[...s].sort();arr.forEach((d,i)=>{run=i&&shift(arr[i-1],1)===d?run+1:1;best=Math.max(best,run)});return{current:n,best}}
+function merge(a,b){let m=new Map();[...(a.habits||[]),...(b.habits||[])].forEach(h=>{if(!h?.id)return;if(!m.has(h.id))m.set(h.id,{...h,days:[...(h.days||[])]});else{let old=m.get(h.id);old.days=[...new Set([...old.days,...(h.days||[])])].sort()}});return{habits:[...m.values()]}}
+function localSave(){localStorage.setItem(KEY,JSON.stringify(data))}
+function save(){localSave();if(user&&cloudReady){clearTimeout(timer);timer=setTimeout(pushCloud,700)}}
+async function pushCloud(){if(!user||!cloudReady)return;status("Syncing your private cloud data…");try{await setDoc(doc(db,"users",user.uid),{habits:data.habits,schemaVersion:1,updatedAt:serverTimestamp()},{merge:true});status("Cloud sync is up to date","ok")}catch(e){status("Cloud sync failed: "+e.code,"err")}}
+async function signedIn(u){user=u;$("account").textContent=u.displayName||u.email||"Signed in";$("login").hidden=true;$("logout").hidden=false;status("Loading cloud data…");try{let ref=doc(db,"users",u.uid),snap=await getDoc(ref);localStorage.setItem(BACKUP,JSON.stringify(data));if(snap.exists())data=merge({habits:snap.data().habits||[]},data);localSave();cloudReady=true;await pushCloud();render();toast("Cloud data synced.")}catch(e){cloudReady=false;status("Cloud setup issue: "+e.code,"err")}}
+$("login").onclick=async()=>{try{await signInWithPopup(auth,provider)}catch(e){status("Google sign-in failed: "+e.code,"err")}};
+$("logout").onclick=async()=>{await signOut(auth);user=null;cloudReady=false;$("account").textContent="Not signed in · This device";$("login").hidden=false;$("logout").hidden=true;status("Local mode · Sign in to enable private cloud sync.")};
+onAuthStateChanged(auth,u=>{if(u)signedIn(u);else{user=null;cloudReady=false}});
+function render(){let t=todayKey(),h=data.habits.find(x=>x.id===selected)||data.habits[0];selected=h?.id||null;$("today").textContent=new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"});$("total").textContent=data.habits.length;$("doneToday").textContent=`${data.habits.filter(x=>x.days.includes(t)).length}/${data.habits.length}`;$("best").textContent=data.habits.reduce((v,x)=>Math.max(v,streak(x).best),0);
+$("habits").innerHTML=data.habits.map(x=>{let s=streak(x),done=x.days.includes(t);return `<button class="habit ${x.id===selected?"active":""}" data-id="${x.id}"><span class="emoji">${x.emoji||"🌱"}</span><span class="info"><b>${escapeText(x.name)}</b><small>${s.current} day streak · best ${s.best}</small></span><span class="check ${done?"done":""}">${done?"✓":""}</span></button>`}).join("")||'<p class="muted">Add your first habit above.</p>';
+document.querySelectorAll(".habit").forEach(b=>b.onclick=()=>{selected=b.dataset.id;render()});
+if(h){let s=streak(h),done=h.days.includes(t);$("detail").innerHTML=`<div class="detail"><span class="emoji">${h.emoji||"🌱"}</span><b>${escapeText(h.name)}</b></div><div style="display:flex;justify-content:space-between;margin:18px 0"><div><div class="big">${s.current} 🔥</div><div class="sub">CURRENT STREAK</div></div><div><div class="big">${s.best}</div><div class="sub">LONGEST STREAK</div></div></div><button class="primary" id="check" style="width:100%" ${done?"disabled":""}>${done?"✓ Completed today":"Mark today complete"}</button>`;$("check").onclick=()=>{if(!h.days.includes(t)){h.days.push(t);save();render();toast("Check-in saved!")}}}else $("detail").textContent="Add a habit to begin.";
+renderCalendar(h);let prefix=`${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,"0")}-`,count=h?h.days.filter(x=>x.startsWith(prefix)).length:0,elapsed=new Date().getDate(),rate=elapsed?Math.round(count/elapsed*100):0;$("rate").textContent=rate+"%";$("monthCount").textContent=`${count} of ${elapsed} days completed`;$("bar").style.width=Math.min(rate,100)+"%"}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCalendar(h){let y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);$("month").textContent=month.toLocaleDateString(undefined,{month:"long",year:"numeric"});let v=["S","M","T","W","T","F","S"].map(x=>`<div class="dow">${x}</div>`).join("");for(let i=0;i<first.getDay();i++)v+='<div class="day empty"></div>';for(let d=1;d<=last.getDate();d++){let k=keyOf(new Date(y,m,d));v+=`<div class="day ${h?.days.includes(k)?"done":""} ${k===todayKey()?"today":""}">${d}</div>`}$("calendar").innerHTML=v}
+$("add").onclick=()=>{let name=$("newHabit").value.trim();if(!name)return;if(data.habits.some(h=>h.name.toLowerCase()===name.toLowerCase()))return toast("Habit already exists.");let h={id:crypto.randomUUID(),name,emoji:"🌱",days:[]};data.habits.push(h);selected=h.id;$("newHabit").value="";save();render()};
+$("newHabit").onkeydown=e=>{if(e.key==="Enter")$("add").click()};
+$("remove").onclick=()=>{let h=data.habits.find(x=>x.id===selected);if(!h||!confirm(`Remove ${h.name} and its history?`))return;data.habits=data.habits.filter(x=>x.id!==selected);selected=data.habits[0]?.id||null;save();render()};
+$("prev").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);renderCalendar(data.habits.find(x=>x.id===selected))};$("next").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);renderCalendar(data.habits.find(x=>x.id===selected))};
+$("export").onclick=()=>{let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...data},null,2)],{type:"application/json"}));a.href=url;a.download="streak-backup.json";a.click();URL.revokeObjectURL(url)};
+$("import").onclick=()=>$("file").click();$("file").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!valid(x))throw Error("Invalid Streak backup.");if(!confirm("Merge this backup with your current habits?"))return;data=merge(data,x);save();render();toast("Backup imported.")}catch(err){toast(err.message)}finally{e.target.value=""}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});render();
+</script></body></html>
